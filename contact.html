@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="Assets/css/normalize.css">
+    <link rel="stylesheet" href="Assets/css/styles.css">
+    <title>Contact | CNMS165HZ</title>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Primary">
+        <div class="bar">
+          <ul>
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="proofOfStake.html">Proof of Stake</a></li>
+            <li><a href="zksnarks.html">ZK Snarks</a></li>
+            <li><a href="smartzContracts.html">Smart Contracts</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Contact</h1>
+      <figure class="float-right">
+       
+        <figcaption>Get in touch with Hamza.</figcaption>
+      </figure>
+
+      <form id="contactForm" aria-label="Contact form">
+        <p>
+          <label for="name">Name</label><br>
+          <input type="text" id="name" name="name" required>
+        </p>
+        <p>
+          <label for="email">Email</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="message">Your question</label><br>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </p>
+        <p>
+          <button type="submit">Send</button>
+        </p>
+      </form>
+
+      <script>
+        // Inline JS: validate and open mailto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const message = document.getElementById('message').value.trim();
+          if (!name || !email || !message) {
+            alert('Please complete all fields.');
+            return;
+          }
+          const subject = encodeURIComponent('Website question from ' + name);
+          const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nQuestion:\n' + message);
+          window.location.href = 'mailto:hzmou@mainecc.edu?subject=' + subject + '&body=' + body;
+        });
+      </script>
+    </main>
+
+       <footer>
+      <p>By Hamza Zmou | <a href="https://ethereum.org/whitepaper/" target="_blank" rel="noopener">sources</a></p>
+    </footer>
+  </body>
+</html>
